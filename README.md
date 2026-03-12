@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Voyanta — AI Travel Planner
 
-## Getting Started
+A production-ready MVP AI travel planner built with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion. Users describe their dream trip in plain language; Voyanta asks smart follow-up questions and produces a polished, personalized day-by-day itinerary.
 
-First, run the development server:
+## Quick Start
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Description |
+|---|---|
+| `/` | Landing page — hero, features, sample prompts, pricing |
+| `/plan` | Conversational planner experience |
+| `/results` | Generated itinerary with days, budget, food, hotels |
+| `/pricing` | Full pricing tiers with feature comparison |
+| `/how-it-works` | Step-by-step explanation |
+| `/about` | Mission and values |
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js 15** — App Router, TypeScript
+- **Tailwind CSS** — Styling with custom sand/gold palette
+- **Framer Motion** — Smooth, tasteful animations
+- **React hooks** — Local state (no external state library)
+- **Mock AI** — Deterministic planner flow (swap with LLM — see below)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+voyanta/
+├── app/                      # Next.js App Router pages
+├── components/
+│   ├── landing/              # Landing page sections
+│   ├── planner/              # Chat interface components
+│   ├── results/              # Itinerary result components
+│   ├── shared/               # Navbar, Footer
+│   └── ui/                   # Primitive UI components
+├── lib/
+│   ├── utils.ts
+│   └── planner/
+│       ├── questionFlow.ts   # Q&A logic → replace with LLM
+│       └── itineraryGenerator.ts  # Generator → replace with LLM
+├── hooks/
+│   └── usePlanner.ts         # Planner state machine
+├── types/index.ts            # All TypeScript types
+├── .env.example
+└── README.md
+```
 
-## Deploy on Vercel
+## AI Integration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To connect a real LLM, replace the mock implementations:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Question flow** (`lib/planner/questionFlow.ts` → `getNextQuestion()`):
+```typescript
+// Replace with LLM call to dynamically pick the most relevant next question
+const response = await anthropic.messages.create({...})
+```
+
+**Itinerary generator** (`lib/planner/itineraryGenerator.ts` → `generateItinerary()`):
+```typescript
+// Replace with LLM call that returns a structured Itinerary
+const response = await anthropic.messages.create({...})
+return parseItineraryFromLLM(response)
+```
+
+The `Itinerary` and `TripPreferences` type contracts stay the same — only the implementation changes.
+
+## Future Booking Agent
+
+Integration points are clearly documented throughout the codebase:
+- `BookingCTA` component — UI upsell placeholder
+- `BookingAuthorization` type — payment authorization interface
+- `FlightBookingRequest`, `HotelBookingRequest`, `ActivityBookingRequest` types
+- `bookingStatus` field on `Itinerary`
+
+See `.env.example` for required API keys.
+
+## Deployment
+
+```bash
+# Vercel (recommended)
+npx vercel
+
+# Or standard build
+npm run build && npm start
+```
+
+Set `NEXT_PUBLIC_APP_URL` in production environment variables.
+
+## Customization
+
+**App name:** Update `NEXT_PUBLIC_APP_NAME` in `.env.local` and `app/layout.tsx`
+
+**Brand color:** Primary gold is `#bfa06e` — search and replace to rebrand
+
+**New destinations:** Add to `DESTINATION_DATA` in `lib/planner/itineraryGenerator.ts`
+
+**Pricing:** Edit tiers in `app/pricing/page.tsx`
+
+---
+
+Built with care for curious travelers everywhere.
