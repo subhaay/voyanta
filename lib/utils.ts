@@ -9,10 +9,10 @@ export function generateId(): string {
   return Math.random().toString(36).substring(2, 9);
 }
 
-export function formatCurrency(amount: number, currency = "USD"): string {
+export function formatCurrency(amount: number, currency?: string | null): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency,
+    currency: currency || "USD",
     maximumFractionDigits: 0,
   }).format(amount);
 }

@@ -46,10 +46,10 @@ export default function ItineraryHeader({
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#bfa06e]/6 rounded-full blur-[80px]" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
-        {/* Back link */}
+        {/* Back link — hidden in PDF */}
         <Link
           href="/plan"
-          className="inline-flex items-center gap-2 text-slate-400 hover:text-white text-sm mb-8 transition-colors group"
+          className="no-print inline-flex items-center gap-2 text-slate-400 hover:text-white text-sm mb-8 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
           Plan another trip
@@ -65,8 +65,7 @@ export default function ItineraryHeader({
             <Badge variant="default" className="bg-[#bfa06e]/90 text-white border-0">
               AI Generated
             </Badge>
-            {itinerary.preferences.travelers?.children &&
-              itinerary.preferences.travelers.children.length > 0 && (
+            {(itinerary.preferences.travelers?.children?.length ?? 0) > 0 && (
                 <Badge variant="secondary" className="bg-white/10 text-white border-0">
                   Family-Friendly
                 </Badge>
@@ -108,7 +107,7 @@ export default function ItineraryHeader({
                     label: "Travelers",
                     value: getTravelerSummary(
                       travelers.adults,
-                      travelers.children.length
+                      travelers.children?.length ?? 0
                     ),
                   },
                 ]
@@ -133,12 +132,12 @@ export default function ItineraryHeader({
           ))}
         </motion.div>
 
-        {/* Pace toggle */}
+        {/* Pace toggle — hidden in PDF */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="flex flex-wrap items-center gap-3 mb-6"
+          className="no-print flex flex-wrap items-center gap-3 mb-6"
         >
           <span className="text-xs text-slate-400 font-medium uppercase tracking-wide flex items-center gap-1">
             <Clock className="w-3 h-3" /> Pace:
@@ -168,15 +167,20 @@ export default function ItineraryHeader({
           transition={{ delay: 0.4 }}
           className="flex flex-wrap gap-3"
         >
-          <Button variant="dark-outline" size="sm" className="gap-2">
+          <Button variant="dark-outline" size="sm" className="no-print gap-2">
             <BookmarkPlus className="w-4 h-4" />
             Save Trip
           </Button>
-          <Button variant="dark-outline" size="sm" className="gap-2">
+          <Button variant="dark-outline" size="sm" className="no-print gap-2">
             <Share2 className="w-4 h-4" />
             Share
           </Button>
-          <Button variant="dark-outline" size="sm" className="gap-2">
+          <Button
+            variant="dark-outline"
+            size="sm"
+            className="no-print gap-2 hover:bg-[#bfa06e] hover:border-[#bfa06e] hover:text-white transition-colors"
+            onClick={() => window.print()}
+          >
             <Download className="w-4 h-4" />
             Export PDF
           </Button>

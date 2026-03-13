@@ -80,10 +80,10 @@ export default function ResultsPage() {
 
   return (
     <div className="min-h-screen bg-[#faf8f3]">
-      <Navbar />
+      <div className="no-print"><Navbar /></div>
 
       {/* Hero header */}
-      <div className="pt-16">
+      <div className="pt-16 print:pt-0">
         <ItineraryHeader
           itinerary={itinerary}
           pace={pace}
@@ -92,7 +92,7 @@ export default function ResultsPage() {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="results-grid grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main content */}
           <div className="lg:col-span-2 space-y-8">
             {/* Overview */}
@@ -204,12 +204,12 @@ export default function ResultsPage() {
               </div>
             </motion.div>
 
-            {/* Booking CTA */}
-            <BookingCTA />
+            {/* Booking CTA — hidden in PDF */}
+            <div className="no-print"><BookingCTA /></div>
           </div>
 
           {/* Sidebar */}
-          <div className="space-y-6">
+          <div className="results-sidebar space-y-6">
             {/* Budget */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -379,7 +379,7 @@ export default function ResultsPage() {
         </div>
       </div>
 
-      <Footer />
+      <div className="no-print"><Footer /></div>
     </div>
   );
 }

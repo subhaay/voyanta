@@ -57,7 +57,7 @@ export default function DayCard({ day, index }: DayCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
-      className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
+      className="day-card bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden"
     >
       {/* Day header */}
       <div className="px-6 py-5 border-b border-slate-50 bg-gradient-to-r from-slate-50 to-white">

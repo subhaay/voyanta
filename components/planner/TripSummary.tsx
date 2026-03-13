@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import {
   MapPin,
+  PlaneTakeoff,
   Calendar,
   Wallet,
   Users,
@@ -26,12 +27,19 @@ export default function TripSummary({ preferences, progress }: TripSummaryProps)
       value: preferences.destination ?? (preferences.destinationFlexible ? "Open to suggestions" : undefined),
     },
     {
+      icon: PlaneTakeoff,
+      label: "Flying from",
+      value: preferences.departureCity ?? undefined,
+    },
+    {
       icon: Calendar,
-      label: "Duration",
-      value: preferences.dates?.duration
-        ? `${preferences.dates.duration} days`
+      label: "When",
+      value: preferences.dates?.startDate
+        ? `${preferences.dates.startDate}${preferences.dates.endDate ? ` → ${preferences.dates.endDate}` : ""}`
         : preferences.dates?.preferredMonth
-        ? `${preferences.dates.preferredMonth} (flexible)`
+        ? `${preferences.dates.preferredMonth}${preferences.dates.duration ? `, ${preferences.dates.duration} days` : ""}`
+        : preferences.dates?.duration
+        ? `${preferences.dates.duration} days`
         : undefined,
     },
     {
@@ -47,7 +55,7 @@ export default function TripSummary({ preferences, progress }: TripSummaryProps)
       value: preferences.travelers
         ? getTravelerSummary(
             preferences.travelers.adults,
-            preferences.travelers.children.length
+            preferences.travelers.children?.length ?? 0
           )
         : undefined,
     },

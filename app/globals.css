@@ -123,3 +123,64 @@ body {
 .stagger-children > *:nth-child(4) { animation-delay: 240ms; }
 .stagger-children > *:nth-child(5) { animation-delay: 320ms; }
 .stagger-children > *:nth-child(6) { animation-delay: 400ms; }
+
+/* ── Print / PDF Export ───────────────────────────────────────────────────── */
+@media print {
+  /* Force background colours and images to print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Reveal elements hidden by Framer Motion initial state */
+  * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Page settings */
+  @page {
+    margin: 1.2cm 1.5cm;
+    size: A4;
+  }
+
+  /* Hide UI chrome that shouldn't appear in the PDF */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Drop shadows (don't render well in print) */
+  * {
+    box-shadow: none !important;
+  }
+
+  /* Force the main content to full-width single column */
+  .results-grid {
+    display: block !important;
+  }
+
+  /* Sidebar flows below as a 2-col grid after the main content */
+  .results-sidebar {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1rem !important;
+    margin-top: 1.5rem !important;
+  }
+
+  /* Page break before each day card (except first) */
+  .day-card + .day-card {
+    break-before: page;
+  }
+
+  /* Avoid splitting a single day card across pages */
+  .day-card {
+    break-inside: avoid;
+  }
+
+  /* Keep headings with the content that follows */
+  h2, h3, h4 {
+    break-after: avoid;
+  }
+}
